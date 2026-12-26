@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarangayFix | Community Reporting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🏘️</span>
+            <h2>Barangay<span>Fix</span></h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#report">＋ Submit Report</a>
+            <a href="#map">⌖ Community Map</a>
+            <a href="#reports">▤ All Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>COMMUNITY SUPPORT</p>
+            <small>Helping build a better and safer community.</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h2>Community Dashboard</h2>
+                <p>Barangay Problem Reporting and Monitoring</p>
+            </div>
+
+            <div class="user">
+                <span>👤</span>
+                <div>
+                    <strong>Resident</strong>
+                    <small>Community Member</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <h1>Welcome to BarangayFix!</h1>
+                    <p>Report community problems and help improve your barangay.</p>
+                </div>
+                <a href="#report" class="primary-btn">＋ Create Report</a>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Total Reports</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">●</div>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">◷</div>
+                    <p>In Progress</p>
+                    <h2 id="progressCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Resolved</p>
+                    <h2 id="resolvedCount">0</h2>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REPORT FORM -->
+        <section id="report" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Submit a Report</h2>
+                    <p>Tell us about a problem in your community.</p>
+                </div>
+            </div>
+
+            <form id="reportForm" class="form-card">
+
+                <div class="form-group">
+                    <label>Problem Category</label>
+                    <select id="category" required>
+                        <option value="">Select problem category</option>
+                        <option>Sirang Kalsada</option>
+                        <option>Hindi Nakokolektang Basura</option>
+                        <option>Sirang Streetlights</option>
+                        <option>Baradong Kanal</option>
+                        <option>Tumutulong Tubig</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Specific Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Example: Purok 2, Main Street"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Description of Problem</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe the problem..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Photo Evidence</label>
+                    <input
+                        type="file"
+                        id="photo"
+                        accept="image/*"
+                    >
+                    <small>Upload a photo of the reported problem.</small>
+                    <img id="photoPreview" class="photo-preview" alt="Photo preview">
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Submit Report →
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+        </section>
+
+        <!-- COMMUNITY MAP -->
+        <section id="map" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Interactive Community Issue Map</h2>
+                    <p>View reported problems and their current status.</p>
+                </div>
+            </div>
+
+            <div class="map-card">
+
+                <div class="map-legend">
+                    <span><i class="dot red-dot"></i> Pending</span>
+                    <span><i class="dot yellow-dot"></i> In Progress</span>
+                    <span><i class="dot green-dot"></i> Resolved</span>
+                </div>
+
+                <div class="community-map" id="communityMap">
+
+                    <div class="road road-horizontal"></div>
+                    <div class="road road-vertical"></div>
+                    <div class="road road-diagonal"></div>
+
+                    <div class="map-place place1">🏠 Residential Area</div>
+                    <div class="map-place place2">🏫 School</div>
+                    <div class="map-place place3">🏪 Market</div>
+                    <div class="map-place place4">🏢 Barangay Hall</div>
+                    <div class="map-place place5">🌳 Park</div>
+
+                    <div id="mapMarkers"></div>
+
+                </div>
+
+                <p class="map-note">
+                    * Demonstration map. Locations are represented visually.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- REPORT LIST -->
+        <section id="reports" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Community Reports</h2>
+                    <p>Monitor the status of submitted reports.</p>
+                </div>
+            </div>
+
+            <div class="reports-card">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportList">
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message">
+                    No reports submitted yet.
+                </p>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 BarangayFix | Community Reporting System</p>
+            <small>Building a better community together.</small>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
